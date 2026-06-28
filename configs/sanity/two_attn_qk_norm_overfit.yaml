@@ -1,0 +1,31 @@
+name: two_attn_qk_norm_overfit
+
+model:
+  vocab_size: 512
+  context_length: 64
+  d_model: 128
+  n_layer: 2
+  n_head: 4
+  dropout: 0.0
+  attention_variant: two_attn_qk_norm
+  beta_type: learnable_per_head
+  beta_init: 1.0
+  beta_cap: 32.0
+
+train:
+  batch_size: 16
+  steps: 200
+  learning_rate: 0.0003
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 1337
+  device: auto
+  log_interval: 10
+  output_dir: runs/sanity/two_attn_qk_norm_overfit
+  log_tensorboard: true
+  save_checkpoint: true
+
+data:
+  source: synthetic
+  task: random_lm
+  fixed_batch: true

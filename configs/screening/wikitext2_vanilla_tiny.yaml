@@ -1,0 +1,36 @@
+name: wikitext2_vanilla_tiny
+
+model:
+  vocab_size: 50304
+  context_length: 128
+  d_model: 128
+  n_layer: 2
+  n_head: 4
+  dropout: 0.1
+  attention_variant: vanilla
+
+train:
+  batch_size: 8
+  steps: 50
+  learning_rate: 0.0003
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 1337
+  device: auto
+  log_interval: 10
+  val_interval: 10
+  val_batches: 4
+  output_dir: runs/screening/wikitext2_vanilla_tiny
+  log_tensorboard: true
+  save_checkpoint: true
+
+data:
+  source: hf_text
+  dataset_name: Salesforce/wikitext
+  dataset_config_name: wikitext-2-raw-v1
+  train_split: train
+  val_split: validation
+  text_column: text
+  tokenizer_name: hf:gpt2
+  max_train_tokens: 200000
+  max_val_tokens: 50000

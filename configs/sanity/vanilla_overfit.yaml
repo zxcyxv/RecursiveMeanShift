@@ -1,0 +1,28 @@
+name: vanilla_overfit
+
+model:
+  vocab_size: 512
+  context_length: 64
+  d_model: 128
+  n_layer: 2
+  n_head: 4
+  dropout: 0.0
+  attention_variant: vanilla
+
+train:
+  batch_size: 16
+  steps: 200
+  learning_rate: 0.0003
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 1337
+  device: auto
+  log_interval: 10
+  output_dir: runs/sanity/vanilla_overfit
+  log_tensorboard: true
+  save_checkpoint: true
+
+data:
+  source: synthetic
+  task: random_lm
+  fixed_batch: true

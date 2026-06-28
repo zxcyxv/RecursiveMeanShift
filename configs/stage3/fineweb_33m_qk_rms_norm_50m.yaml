@@ -1,0 +1,40 @@
+name: stage3_fineweb_33m_qk_rms_norm_50m
+
+model:
+  vocab_size: 50304
+  context_length: 512
+  d_model: 384
+  n_layer: 8
+  n_head: 6
+  dropout: 0.1
+  attention_variant: qk_rms_norm
+
+train:
+  batch_size: 32
+  steps: 3052
+  learning_rate: 0.0003
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 1337
+  device: auto
+  log_interval: 50
+  val_interval: 250
+  val_batches: 32
+  output_dir: runs/stage3/fineweb_33m_qk_rms_norm_50m
+  log_tensorboard: true
+  save_checkpoint: true
+
+data:
+  source: hf_text
+  dataset_name: HuggingFaceFW/fineweb
+  dataset_config_name: sample-10BT
+  train_split: train
+  val_split: train
+  text_column: text
+  tokenizer_name: hf:gpt2
+  max_train_tokens: 50000000
+  max_val_tokens: 2000000
+  val_token_offset: 50000000
+  min_text_chars: 1
+  streaming: true
+  token_cache_dir: .hf_cache/tokenized/fineweb_50m

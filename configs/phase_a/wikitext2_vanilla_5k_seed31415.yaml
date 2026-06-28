@@ -1,0 +1,36 @@
+name: phase_a_wikitext2_vanilla_5k_seed31415
+
+model:
+  vocab_size: 50304
+  context_length: 128
+  d_model: 128
+  n_layer: 2
+  n_head: 4
+  dropout: 0.1
+  attention_variant: vanilla
+
+train:
+  batch_size: 8
+  steps: 5000
+  learning_rate: 0.0003
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 31415
+  device: auto
+  log_interval: 100
+  val_interval: 500
+  val_batches: 64
+  output_dir: runs/phase_a/wikitext2_vanilla_5k_seed31415
+  log_tensorboard: true
+  save_checkpoint: true
+
+data:
+  source: hf_text
+  dataset_name: Salesforce/wikitext
+  dataset_config_name: wikitext-2-raw-v1
+  train_split: train
+  val_split: validation
+  text_column: text
+  tokenizer_name: hf:gpt2
+  max_train_tokens: 2000000
+  max_val_tokens: 200000

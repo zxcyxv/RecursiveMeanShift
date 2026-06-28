@@ -1,0 +1,37 @@
+name: mean_shift_t2_overfit
+
+model:
+  vocab_size: 512
+  context_length: 64
+  d_model: 128
+  n_layer: 2
+  n_head: 4
+  dropout: 0.0
+  attention_variant: mean_shift
+  ms_T: 2
+  mean_shift_geometry: strict
+  eta_type: learnable_per_head
+  eta_init: 0.5
+  beta_type: learnable_per_head
+  beta_init: 1.0
+  beta_cap: 32.0
+  diagonal_policy: self_allowed
+  retrieval_normalize_z: false
+
+train:
+  batch_size: 16
+  steps: 200
+  learning_rate: 0.0003
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 1337
+  device: auto
+  log_interval: 10
+  output_dir: runs/sanity/mean_shift_t2_overfit
+  log_tensorboard: true
+  save_checkpoint: true
+
+data:
+  source: synthetic
+  task: random_lm
+  fixed_batch: true
